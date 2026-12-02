@@ -17,6 +17,7 @@ AIはWebPageを長けているから、まずは期待のUIをSVGとして生成
 ## Blender ##
 
 [Cell Fluids](https://superhivemarket.com/products/cell-fluids)
+[Blender MCP Server](https://www.blender.org/lab/mcp-server/)
 
 ## Comfy ##
 

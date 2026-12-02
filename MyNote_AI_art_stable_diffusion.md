@@ -51,6 +51,7 @@
 
 [【40時間→3時間】ローカルでNSFW画像生成AIを動かすまでに5回挫折した話](https://note.com/zain14/n/n34bd22da64e9)
 [ローカル行っちゃう？](https://note.com/wanko2859/n/nace7ad8070f4)
+[CivitaiRED](https://civitai.red/)
 
 ### Model ###
 
@@ -249,6 +250,13 @@ ENSD: 31337, Size: 768x1024, Seed: 1029520448, Model: gf_anylora_gf3.2_anylora1.
 best quality, masterpiece, highres, 1girl,blush,(seductive smile:0.8),star-shaped pupils,china hanfu,hair ornament,necklace, jewelry, upon_body, tyndall effect,photorealistic, dark studio, rim lighting, two tone lighting,(high detailed skin:1.2), 8k uhd, soft lighting, high quality, volumetric lighting, candid, Photograph, high resolution, 4k, Bokeh
 Negative prompt: (simple background),monochrome , bad hands, missing fingers, (more fingers),extra digit, cropped, worst quality, jpeg artifacts, hermaphrodite,long neck,mutated hands,poorly drawn hands,poorly drawn face,disfigured,gross proportions, ((missing arms)),((missing legs)), ((extra arms)),((extra legs)),pubic hair, plump,bad legs,error legs,blurry,bad feet
 Steps: 30, Sampler: Euler a, CFG scale: 9, Seed: 3556647833, Face restoration: CodeFormer, Size: 640x1024, Model hash: 4078eb4174, Model: 3Guofeng3_v33
+~~~
+
+~~~txt
+masterpiece, best quality, very aesthetic, score_9, highres, absurdres, @amionstyle, kochou shinobu \(kimetsu no yaiba\), 1girl, solo, purple hair, butterfly hair ornament, purple eyes, haori, demon slayer uniform. A breathtaking, serene high-end anime illustration of Shinobu Kocho standing gracefully in a vast, sunlit wisteria garden. She holds a delicate purple parasol, looking at the viewer with a gentle, enigmatic smile. The vibrant, blooming wisteria flowers create a lush canopy, with bright sunlight filtering through the branches, casting beautiful, complex dappled shadows across her face and uniform. Cinematic photography, realistic environment, beautiful environmental details, glowing rim light, soft anime shadow gradients, subsurface scattering, ambient occlusion, floating petals, volumetric light rays, cinematic composition, depth of field, blurred foreground wisteria branches, bokeh
+
+Negative prompt: worst quality, low quality, worst detail, lowres, score_1, score_2, score_3, jpeg artifacts, bad anatomy, signature, username, artist name, censor, censored, watermark, nose
+Steps: 30, CFG scale: 3, Sampler: Euler, Seed: 388600998570779
 ~~~
 
 ### 2 LoRA | VAE | chilloutmix-Ni ###
