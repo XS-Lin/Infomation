@@ -51,13 +51,6 @@
   - gguf: docker model runner
   - Safetensors: vllm
 
-- [Docker model runner](https://docs.docker.com/ai/model-runner/inference-engines/#platform-support)
-  - docker.io/ai/gemma4:latest
-    - 7.52B
-    - MOSTLY_Q4_K_M
-    - gguf
-  - [api-reference](https://docs.docker.com/ai/model-runner/api-reference/)
-
 ~~~powershell
 docker model status # BACKEND llama.cpp - gguf 実行用
 docker model list # gemma4
@@ -73,37 +66,7 @@ docker model run hf.co/TrevorJS/gemma-4-E4B-it-uncensored-GGUF:Q4_K_M # run mode
 - Gemini API
   - [Gemini と LangGraph を使用して ReAct エージェントをゼロから作成する](https://ai.google.dev/gemini-api/docs/langgraph-example?hl=ja)
   - [Gemini と CrewAI を使用したカスタマー サポートの分析](https://ai.google.dev/gemini-api/docs/crewai-example?hl=ja)
-
-~~~powershell
-py -3.13 -m venv .venv
-. .venv\Scripts\activate
-pip install uv
-uv init # オプション --no-workspace --no-readme 
-uv add httpx uvicorn 'crewai[google-genai]>=1.14.7,<1.15.0' 'langgraph>=1.2.6,<1.3.0' langchain-google-genai
-uv add pytest pytest-cov mypy pydantic
-# google-adk と crewai に参照する opentelemetry にコンフリクト発生、そのため別々のプロジェクトで管理
-#   2026/06/20時点最新  
-#     crewai == 1.14.7 
-#     google-adk==2.3.0
-#   crewai==1.14.7 depends on opentelemetry-api>=1.34.0,<1.35.dev0
-#   google-adk==2.0.0 depends on opentelemetry-api>=1.36,<=1.41.1
-
-$env:GEMINI_API_KEY=$(Get-Content -Path "..\GeminiAPIKey.txt" -Raw)
-
-~~~
-
-~~~powershell
-py -3.13 -m venv .venv
-.venv\Scripts\activate
-pip install uv
-uv init
-uv add 'a2a-sdk>=1.1.0,<1.2.0' 'google-adk>=2.3.0,<2.4.0'
-uv add pytest pytest-cov mypy pydantic
-# バージョンアップの場合、pyproject.toml に必要なバージョンを記載し
-# uv sync -U --dry-run
-
-
-~~~
+  - $env:GEMINI_API_KEY=$(Get-Content -Path "..\GeminiAPIKey.txt" -Raw)
 
 ### WSL2 ###
 
@@ -125,8 +88,7 @@ uv add pytest pytest-cov mypy pydantic
 
 ~~~bash
 # vllm
-
-nvidia-smi # NVIDIA-SMI 610.43.02              KMD Version: 610.62        CUDA UMD Version: 13.3
+nvidia-smi # NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3
 
 cd '/mnt/e/tool/wsl2_vllm'
 python3.12 -m venv .venv

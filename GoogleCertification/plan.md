@@ -7,16 +7,16 @@
 [credly](https://www.credly.com/users/xuesong-lin/edit#credly)
 
 - Professional
+  - Agentic Architect
+    - 2027 取得予定
   - Cloud Architect
-    - 2021/10/23 - 2023/10/23
-    - 2026 更新予定
+    - 2027 更新予定
   - Cloud Database Engineer
     - 取得予定
   - Cloud Developer
     - 取得予定
   - Data Engineer
-    - 2022/03/24 - 2024/03/24
-    - 2026 更新予定
+    - 2028 更新予定
   - Cloud DevOps Engineer
     - 取得予定
   - Cloud Security Engineer
@@ -24,6 +24,6 @@
   - Cloud Network Engineer
     - 取得予定
   - Machine Learning Engineer
-    - 2025/09/28 - 2027/09/28
+    - 2028 更新予定
   - Security Operations Engineer
     - 取得予定

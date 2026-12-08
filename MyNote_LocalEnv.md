@@ -29,17 +29,19 @@ java --version
 # 環境変数確認
 $Env:JAVA_HOME
 $Env:GRADLE_HOME
-# PATHに追加 %JAVA_HOME%\bin;%GRADLE_HOME%\bin;
+$Env:GRAPHVIZ_HOME
+# PATHに追加 %JAVA_HOME%\bin;%GRADLE_HOME%\bin;%GRAPHVIZ_HOME%\bin;
 #[Environment]::SetEnvironmentVariable('JAVA_HOME', 'C:\tools\jdk\corretto_aws\jdk17.0.8_8', 'User')
-[Environment]::SetEnvironmentVariable('GRADLE_HOME', 'C:\tools\gradle\gradle-9.8.1', 'User')
-[Environment]::SetEnvironmentVariable('JAVA_HOME', 'C:\tools\jdk\oracle\jdk-27', 'User')
+[Environment]::SetEnvironmentVariable('GRADLE_HOME', 'C:\tools\gradle\gradle-9.9.3', 'User')
+[Environment]::SetEnvironmentVariable('JAVA_HOME', 'C:\tools\jdk\oracle\jdk-27.0.1.1', 'User')
+[Environment]::SetEnvironmentVariable('GRAPHVIZ_HOME', 'C:\tools\graphviz\Graphviz-16.1.2-win64', 'User')
 ~~~
 
 * [VisualVM](https://visualvm.github.io/download.html)
   * [getting start](https://visualvm.github.io/gettingstarted.html)
 
 ~~~powershell
-C:\tools\visualvm\visualvm_22\bin\visualvm.exe --jdkhome "$Env:JAVA_HOME" --userdir "C:\Temp\visualvm_userdir"
+C:\tools\visualvm\visualvm_222\bin\visualvm.exe --jdkhome "$Env:JAVA_HOME" --userdir "C:\Temp\visualvm_userdir"
 ~~~
 
 #### Go lang ####
@@ -73,6 +75,10 @@ py -V # Python 3.15.0
 py -3.14 -V # Python 3.14.8
 py -3.13 -V # Python 3.13.16
 py -3.12 -V # Python 3.12.10
+
+# ----- 2026/12/06 ----------------
+uv self version # uv 0.13.13 (f213d1e48 2026-12-04 x86_64-pc-windows-msvc)
+uv self update
 ~~~
 
 #### Docker ####
@@ -93,8 +99,8 @@ py -3.12 -V # Python 3.12.10
 [NGC Catalog User Guide](https://docs.nvidia.com/ngc/gpu-cloud/ngc-catalog-user-guide/index.html)
 
 ~~~powershell
-# ----- 2026/10/17 ----------------
-* Docker Desktop 4.95.0
+# ----- 2026/12/06 ----------------
+* Docker Desktop 4.101.0
 ~~~
 
 ~~~powershell
@@ -103,32 +109,40 @@ docker network create --driver=bridge application_net
 ~~~
 
 ~~~powershell
-docker pull quay.io/jupyter/datascience-notebook:2024-11-19
+# https://quay.io/repository/jupyter/datascience-notebook?tab=tags
+# ----- 2026/12/06 ----------------
+docker pull quay.io/jupyter/datascience-notebook:2026-12-03
 $work_folder="E:\project\datascience\train\LearnPython\data_science\datascience-notebook"
-docker run -it --network application_net --name my_data_science_notebook_v20241119 -p 8888:8888 -v ${work_folder}:/home/jovyan/work quay.io/jupyter/datascience-notebook:2024-11-19
+docker run -it --network application_net --name my_data_science_notebook_v20261206 -p 8888:8888 -v ${work_folder}:/home/jovyan/work quay.io/jupyter/datascience-notebook:2026-12-03
 
 # コンテナ停止・起動
-docker stop my_data_science_notebook_v20241119
-docker start my_data_science_notebook_v20241119
+docker stop my_data_science_notebook_v20261206
+docker start my_data_science_notebook_v20261206
 
 # コンテナ接続とライブラリインストール（イメージ変更しない前提、docker停止の時には消える）
-docker exec -it my_data_science_notebook_v20241119 /bin/bash # default user: jovyan
-docker exec -it --user root my_data_science_notebook_v20241119 /bin/bash # default user: root
+docker exec -it my_data_science_notebook_v20261206 /bin/bash # default user: jovyan
+docker exec -it --user root my_data_science_notebook_v20261206 /bin/bash # default user: root
 apt update
 apt install graphviz
 ~~~
 
 ~~~powershell
-# https://hub.docker.com/r/gitlab/gitlab-ce/docker pull gitlab/gitlab-ce:18.7.5-ce.0
-# ----- 2026/10/17 ----------------
-docker pull gitlab/gitlab-ce:19.5.0-ce.0
+# https://quay.io/repository/jupyter/tensorflow-notebook?tab=tags
+# ----- 2026/12/06 ----------------
+docker pull quay.io/jupyter/tensorflow-notebook:cuda-tensorflow-2.22.0
+~~~
+
+~~~powershell
+# https://hub.docker.com/r/gitlab/gitlab-ce/
+# ----- 2026/12/06 ----------------
+docker pull gitlab/gitlab-ce:19.5.9-ce.0
 ~~~
 
 ~~~powershell
 # https://hub.docker.com/r/pgvector/pgvector
-# ----- 2026/10/17 ----------------
-docker pull pgvector/pgvector:0.8.7-pg18-trixie
-docker run -it --network application_net -e POSTGRES_USER=test_u -e POSTGRES_PASSWORD=test_p -e POSTGRES_DB=test_db --name test_pgvector_db -p 5432:5432 --mount type=bind,source=E:\tool\postgresql_dir\for_docker_postgresql16_pgvector,target=/var/lib/postgresql/ pgvector/pgvector:0.8.7-pg18-trixie
+# ----- 2026/12/06 ----------------
+docker pull pgvector/pgvector:0.8.7-pg19-trixie
+docker run -it --network application_net -e POSTGRES_USER=test_u -e POSTGRES_PASSWORD=test_p -e POSTGRES_DB=test_db --name test_pgvector_db -p 5432:5432 --mount type=bind,source=E:\tool\postgresql_dir\for_docker_postgresql16_pgvector,target=/var/lib/postgresql/ pgvector/pgvector:0.8.7-pg19-trixie
 ~~~
 
 ~~~sql
@@ -136,6 +150,13 @@ CREATE EXTENSION vector;
 CREATE TABLE items (id bigserial PRIMARY KEY, embedding vector(3));
 INSERT INTO items (embedding) VALUES ('[1,2,3]'), ('[4,5,6]');
 SELECT * FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;
+~~~
+
+~~~powershell
+# https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image?hl=ja
+# https://console.cloud.google.com/artifacts/docker/workbench-images/us/gcr.io/workbench-container-2606
+# ----- 2026/12/06 ----------------
+docker pull gcr.io/workbench-images/workbench-container-2606:workbench-containers.wbi-container-2606-release_20261201.00_p0
 ~~~
 
 #### IDE ####
@@ -147,20 +168,22 @@ SELECT * FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;
 ### 開発環境 WSL2 ###
 
 ~~~powershell
-# ----- 2025/10/12 ----------------
+# ----- 2026/12/06 ----------------
 wsl -l -v # インストール済み
 #  NAME              STATE           VERSION
-#* Ubuntu            Running         2
+#* Ubuntu-24.04      Running         2
+#  Ubuntu            Stopped         2
 #  docker-desktop    Running         2
 wsl -l -o # オンラインで利用可能なものを確認
-# AlmaLinux-Kitten-10
-# Debian
-# Ubuntu-24.04
+# OracleLinux_9_5                 Oracle Linux 9.5
+# SUSE-Linux-Enterprise-16.1      SUSE Linux Enterprise 16.1
+# Ubuntu-26.04                    Ubuntu 26.04 LTS
+# Debian                          Debian GNU/Linux
 wsl.exe --install -d <Distribution Name>
 wsl --status
-# 既定のディストリビューション: Ubuntu
+# 既定のディストリビューション: Ubuntu-24.04
 # 既定のバージョン: 2
-wsl --version
+wsl --version # 3.0.5.0
 wsl --help
 wsl --user <Username>
 <DistributionName> config --default-user <Username>
@@ -170,171 +193,6 @@ wsl ~ # ディレクトリをホームに変更する
 cd ~
 
 wsl --update
-~~~
-
-~~~powershell
-# ----- 2025/10/12 ----------------
-wsl --uninstall Ubuntu-22.04
-wsl --unregister Ubuntu-22.04
-wsl --install Ubuntu-24.04
-# Ubuntu-24.04 linxs/local
-wsl -l -v
-#   NAME              STATE           VERSION
-# * Ubuntu-24.04      Stopped         2
-#   Ubuntu            Stopped         2
-#   docker-desktop    Stopped         2
-~~~
-
-#### 環境設定 TensorFlow ####
-
-* TensorFlow
-  1. Windows11 WSL2
-  2. NVIDIA GPU driver
-  3. CUDA Toolkit
-  4. cuDNN SDK
-  5. (Optional) TensorRT
-
-~~~bash
-# 2023/10/08
-# linxs/local
-sudo apt-get update
-sudo apt update
-sudo apt list --upgradable
-
-apt-get upgrade # 現在システムにインストールされている全パッケージ(/etc/apt/sources.list)の最新バージョンに更新※削除はしない、追加インストールしない
-apt-get dist-upgrade # upgradeに加えて、依存関係も変更※削除、追加あり
-apt upgrade # sources.list(5)からシステムに現在インストール済みのすべてのパッケージで利用可能なアップグレードをインストール※追加あり、削除しない
-apt full-upgrade # upgradeに加えて、システム全体をアップグレードする※削除あり
-
-uname -a #Linux PC-LIN-MAIN 5.15.90.1-microsoft-standard-WSL2 #1 SMP Fri Jan 27 02:56:13 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
-lsb_release -d # Description:    Ubuntu 22.04.3 LTS
-
-# tool set for source code install
-sudo apt-get install build-essential
-
-# https://www.tensorflow.org/install/pip
-# https://developer.nvidia.com/cuda-11-8-0-download-archive?target_os=Linux&target_arch=x86_64&Distribution=WSL-Ubuntu&target_version=2.0&target_type=deb_network
-wget https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/cuda-keyring_1.0-1_all.deb
-sudo dpkg -i cuda-keyring_1.0-1_all.deb
-sudo apt-get update
-sudo apt-get -y install cuda
-
-/usr/local/cuda/extras/demo_suite/deviceQuery # deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 12.2, CUDA Runtime Version = 12.2, NumDevs = 1, Device0 = NVIDIA GeForce RTX 4090
-
-nvidia-smi # Segmentation fault , success after reboot
-
-# WSL2 再起動
-wsl --shutdown # すべて影響
-wsl --terminate Ubuntu # 指定したディストリビューションを終了
-nvidia-smi # 再起動後正常表示 NVIDIA-SMI 535.112                Driver Version: 537.42       CUDA Version: 12.2
-
-# cuDNN
-#   https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
-#     https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html
-#     1. GPU, CUDA Toolkit, and CUDA Driver Requirements
-#       CUDA Toolkit Version: 12.2=12.2 OK
-#       Driver Version:       537.42>=527.41 OK
-#     2. CPU Architecture and OS Requirements
-#       Architecture: x86_64=x86_64 OK
-#       OS:           Ubuntu 22.04.3=22.04 OK
-#       Kernel:       5.15.90>=5.15.0 OK
-#       GCC:          11.2.0 != 11.4.0 NG
-#       Glibc:        2.35=2.35 OK
-gcc --version # gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
-ldd --version # ldd (Ubuntu GLIBC 2.35-0ubuntu3.4) 2.35
-
-# 1.1.3. Installing Zlib 
-apt list --installed | grep zlib1g # すでにインストール済み
-# sudo apt-get install zlib1g
-
-# 1.3.2. Debian Local Installation
-sudo dpkg -i /mnt/e/tool/cuDNN/cudnn-local-repo-ubuntu2204-8.9.5.29_1.0-1_amd64.deb
-sudo cp /var/cudnn-local-repo-*/cudnn-local-*-keyring.gpg /usr/share/keyrings/
-sudo apt update
-sudo apt-get install libcudnn8=8.9.5.29-1+cuda12.2 
-sudo apt-get install libcudnn8-dev=8.9.5.29-1+cuda12.2
-sudo apt-get install libcudnn8-samples=8.9.5.29-1+cuda12.2
-# check avilable if not found
-apt-cache search libcudnn8 # libcudnn8 - cuDNN runtime libraries ...
-apt list -a libcudnn8 # libcudnn8/unknown 8.9.5.29-1+cuda12.2 amd64
-# test
-
-cd /tmp
-cp -r /usr/src/cudnn_samples_v8/ .
-make clean && make # test.c:1:10: fatal error: FreeImage.h: No such file or directory  1 | #include "FreeImage.h"
-sudo apt -y install libfreeimage3 libfreeimage-dev
-make
-./mnistCUDNN # Test passed
-
-# apt-cache
-#   gencaches : パッケージ情報を収集、更新する
-#   show <package_name> : パッケージ情報を表示する
-#   showpkg <package_name> : パッケージの依存関係などを表示する
-#   search <key_word> : キーワードを元にパッケージを検索する
-sudo apt-cache gencaches
-apt-cache search python3.11
-sudo apt-get install python3.11 python3.11-venv
-
-cd /mnt/e/tool/python_for_wsl2
-/bin/python3.11 -m venv python311_venv
-cd python311_venv
-. bin/activate
-pip install pandas matplotlib seaborn notebook
-pip install tensorflow
-# Verify the CPU setup
-python -c "import tensorflow as tf; print(tf.reduce_sum(tf.random.normal([1000, 1000])))" # tf.Tensor(1643.4073, shape=(), dtype=float32)
-# Verify the GPU setup
-python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
-deactivate
-~~~
-
-~~~bash
-# Ubuntu-24.04
-sudo apt update
-sudo apt upgrade
-
-uname -a
-# Linux PC-LIN-MAIN 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
-lsb_release -d
-# Ubuntu 24.04.4 LTS
-
-# ---- WSL2 NVIDIA GPU Setting
-# ---- https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=WSL-Ubuntu&target_version=2.0&target_type=deb_local
-wget https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/cuda-wsl-ubuntu.pin
-sudo mv cuda-wsl-ubuntu.pin /etc/apt/preferences.d/cuda-repository-pin-600
-wget https://developer.download.nvidia.com/compute/cuda/13.2.1/local_installers/cuda-repo-wsl-ubuntu-13-2-local_13.2.1-1_amd64.deb
-sudo dpkg -i cuda-repo-wsl-ubuntu-13-2-local_13.2.1-1_amd64.deb
-sudo cp /var/cuda-repo-wsl-ubuntu-13-2-local/cuda-*-keyring.gpg /usr/share/keyrings/
-sudo apt-get update
-sudo apt-get -y install cuda-toolkit-13-2
-
-gcc --version # gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-ldd --version # ldd (Ubuntu GLIBC 2.39-0ubuntu8.7) 2.39
-
-# WSL再起動 wsl --terminate Ubuntu-24.04
-sudo apt install -y python3.12 python3.12-venv python3.12-dev
-
-mkdir tensorflow_test
-cd tensorflow_test
-python3.12 -m venv .venv
-. .venv/bin/activate
-pip install --upgrade pip
-pip install tensorflow[and-cuda]
-
-python3 -c "import tensorflow as tf; print(tf.reduce_sum(tf.random.normal([1000, 1000])))"
-python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
-
-# uv https://docs.astral.sh/uv/guides/
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source $HOME/.local/bin/env
-uv self update
-uv python list # 
-uv python install 3.12 3.13 3.14 3.15 
-python3.12 -V # Python 3.12.15
-python3.13 -V # Python 3.13.16
-python3.14 -V # Python 3.14.8
-python3.15 -V # Python 3.15.0
-uv venv --python 3.12
 ~~~
 
 #### 環境設定 LLM ####
@@ -415,35 +273,19 @@ uv add langchain-community
 * fastapi
   * [fastapi](https://github.com/fastapi/fastapi)
 
-#### 環境設定 Kubeflow piplines (local docker runner) ####
-
-~~~bash
-# 2024/12/07
-cd /mnt/e/tool/python_for_wsl2
-. python311_venv/bin/activate 
-pip install kfp docker # kubeflow
-pip install google-cloud-aiplatform
-pip install mysql-connector-python # mysql-connector-python-9.1.0
-pip install pytest pytest-cov pytest-xdist pytest-httpserver
-deactivate
-
-gcloud auth application-default login --no-launch-browser # 認証情報作成
-
-# ----- 2025/10/12 ----------------
-
-~~~
-
 #### 環境設定 for Google Cloud ####
 
 [Terraform](https://developer.hashicorp.com/terraform/install?product_intent=terraform)
 
 ~~~bash
-# ----- 2026/10/17 ----------------
+gcloud auth login
+gcloud auth application-default login --no-launch-browser
+# ----- 2026/12/06 ----------------
 # https://developer.hashicorp.com/terraform/install
 wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 sudo apt update && sudo apt install terraform
-terraform --version # Terraform v1.16.6
+terraform --version # Terraform v1.17.3
 ~~~
 
 ### 開発環境 Docker ###
@@ -492,53 +334,40 @@ docker run -it --runtime=nvidia --gpus=all --name=tensorflow-worker -p 8888:8888
 
 * Unreal Engine
 * [Blender](https://www.blender.org/download/)
-  * [2025/12/01]  5.0.0
-  * [2026/10/17]  5.2.2
+  * [2026/12/06]  5.3.0
 * [Wireshark](https://www.wireshark.org/download.html)
-  * [2025/12/01]  4.6.1 x64
-  * [2026/03/07]  4.6.4 x64
-  * [2026/03/07]  4.6.9 x64
+  * [2026/12/06]  5.0.0 x64
 * [owasp zap](https://www.zaproxy.org/download/)
-  * [2025/10/12] ZAP 2.16.1
+  * [2026/12/06] ZAP 2.17.1
 * [DBeaver](https://dbeaver.io/download/)
-  * [2025/10/12] 25.2.2
-  * [2026/03/07] 26.0.0
-  * [2026/10/17] 26.2.2
+  * [2026/12/06] 26.3.0
 * [Graphviz](https://graphviz.org/)
-  * [2026/03/07] Graphviz-14.1.3-win64
-  * [2026/10/17] Graphviz-16.1.0-win64
-* [gcloud CLI](https://cloud.google.com/sdk/docs/install?hl=ja)
-  * [2026/10/17] Google Cloud SDK 589.0.0
+  * [2026/12/06] Graphviz-16.1.2-win64
 * GitHub Desktop
-  * [2026/10/17] Version 3.6.7 (x64)
+  * [2026/12/06] Version 3.7.2 (x64)
 * [CMake](https://cmake.org/download/)
-  * [2026/10/17] 4.5.0-rc1-windows-x86_64
+  * [2026/12/06] cmake-4.5.1-windows-x86_64
 * [OpenCV](https://docs.opencv.org/4.x/d3/d52/tutorial_windows_install.html)
-  * [2025/07/16] 3.4.16
-  * [2026/01/02] 4.13.0
-  * [2026/10/17] 5.0.0
+  * [2026/12/06] 5.1.0
 * [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
-  * [2025/07/17] 12.9
-  * [2026/10/17] 13.4.3
+  * [2026/12/06] 13.5.0
 * [Drawio](https://www.drawio.com/)[download](https://github.com/jgraph/drawio-desktop/releases)
-  * [2026/10/17] 32.4.1
+  * [2026/12/06] 32.8.0
 * [Comfy Desktop](https://docs.comfy.org/ja/installation/desktop/windows)
-  * [2026/10/17] v1.1.7
+  * [2026/12/06] v0.47.3
 
 ~~~powershell
 # PATHに追加
 # '%CUDA_PATH%;%JAVA_HOME%\bin;%GRADLE_HOME%\bin;%GRAPHVIZ_HOME%\bin;%USERPROFILE%\go\bin'
 
 # Nvidia
-nvidia-smi # NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3
-nvcc -V # Cuda compilation tools, release 12.0, V12.0.140 
-
-# Graphviz
-[Environment]::SetEnvironmentVariable('GRAPHVIZ_HOME', 'C:\tools\graphviz\Graphviz-16.1.0-win64', 'User')
+nvidia-smi # NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3
+nvcc -V # Cuda compilation tools, release 13.4, V13.4.92
 
 # gcloud CLI
 gcloud components update
 
 # git
 git update-git-for-windows # curl: (43) A libcurl function was given a bad argument
+git version # git version 2.51.2.windows.1
 ~~~

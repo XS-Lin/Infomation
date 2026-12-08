@@ -109,6 +109,16 @@ https://civitai.red/models/2877206/dasiwa-minimax-h3?modelVersionId=3391862
 https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer
 https://github.com/amao2001/ganloss-latent-space/tree/main/workflow/2026-11-09%20character%20designer
 
+https://github.com/MieMieeeee/ComfyUI-Mie-Tela
+https://github.com/Comfy-Org/ComfyUI/pull/17993
+https://github.com/Comfy-Org/ComfyUI/pull/17989
+https://github.com/1113800942/ComfyUI-H3MD-Character-Sheet-Designer
+https://github.com/Mantux775/NVAI-open
+
+[Python も ComfyUI も不要。C++20 + CUDA 単一バイナリ「tela」で MiniMax-H3 の音声付き動画をサクッ](https://zenn.dev/ainellc/articles/8403a4d74cdc65)
+[github Tela](https://github.com/MieMieeeee/ComfyUI-Mie-Tela)
+[我把 Tela 接进 ComfyUI 跑 MiniMax H3，速度更快，显存门槛大幅降低，6G 也可以试试](https://www.youtube.com/watch?v=C1kYB9bPqlE)
+
 ## 参考資料 ##
 
 - [ポーズ集 データベース](https://ai-pose-gallery.pages.dev/)

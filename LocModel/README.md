@@ -1,5 +1,9 @@
 # LocModel #
 
+## 公式サイト ##
+
+[LocModel](https://locmodel.com/ja/)
+
 ## Home ##
 
 - LocalLLM
@@ -29,7 +33,7 @@ HuggingFaceから自由に入れることもできます。
 
 ## 実行 ##
 
-ローカルでLLMサーバーを起動し、APIの利用できます。
+ローカルでLLMサーバーを起動し、APIの利用できます。例えば、Claude CodeでローカルLLMを利用など。
 
 ![LocModel Run](./LocModel_run.png)
 
