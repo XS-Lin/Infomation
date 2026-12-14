@@ -9,7 +9,11 @@
 
 [youtube LLM](https://www.youtube.com/andrejkarpathy)
 
-### 基本 ###
+## 評価 ##
+
+[Which model is the best at building web apps?](https://arena.ai/leaderboard/code/webdev)
+
+## 基本 ##
 
 [大規模言語モデル](https://ja.wikipedia.org/wiki/%E5%A4%A7%E8%A6%8F%E6%A8%A1%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB)
 
@@ -349,3 +353,16 @@ uv add "langchain[google-genai]"
 ## 拡張 ##
 
 - [LLM と AI モデルのファインチューニング](https://cloud.google.com/use-cases/fine-tuning-ai-models?hl=ja)
+
+## その他 ##
+
+### AIの回答をコピペする人の対策 ###
+
+- workslop問題: 質問に対して、相手がすぐにAI生成の回答を送ってくれる
+  - 判断を求める。（質問に対し、相手が持っているスキル・情報から判断を求める）
+  - 概要を書くことをルールにする。（AI生成の回答を送る場合、先頭に3行程度の概要、特にどこまで検証したか、を書くルール）
+  - 単純化する。（生成AIを利用し、複雑な情報をまとめるなど、送信先の時間を節約するようにする）
+  - 知らない場合は知らないを言う。（質問者が長いAI文章読むより、他の人を聞いたり、有用な情報を探したりしたほうが早い）
+- [参考 zenn AIの成果物をノーチェックで提出する『Workslop』問題 — AI時代に求められる仕事の基本倫理](https://zenn.dev/dotext/articles/2d0074db656607)
+- [参考 cnbc AI-generated ‘workslop’ is here. It’s killing teamwork and causing a multimillion dollar productivity problem, researchers say](https://www.cnbc.com/make-it/2025/09/23/ai-generated-workslop-is-destroying-productivity-and-teams-researchers-say.html)
+- [AI-Generated “Workslop” Is Destroying Productivity](https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity)
